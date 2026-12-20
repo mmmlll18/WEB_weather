@@ -18,9 +18,9 @@
 
 
 
-\- Репозиторий: https://github.com/mmmlll18/WEB\_weather
+\- Репозиторий: https://github.com/mmmlll18/WEB_weather
 
-\- Деплой: https://mmmlll18.github.io/WEB\_weather/
+\- Деплой: https://mmmlll18.github.io/WEB_weather
 
 \- Видеодемонстрация:
 
