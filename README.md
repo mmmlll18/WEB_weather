@@ -22,7 +22,7 @@
 
 - Деплой: https://mmmlll18.github.io/WEB_weather
 
- Видеодемонстрация:
+ Видеодемонстрация: https://drive.google.com/file/d/1b7cG6B-_gaCYWiqtveNEywmSsHdsYr_d/view?usp=sharing
 
 
 
