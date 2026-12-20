@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101622">
+    <meta name="description" content="ATMOS — современное приложение прогноза погоды">
+    <title>ATMOS — Weather, beautifully.</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <div class="ambient-background" aria-hidden="true">
+        <div class="ambient-orb orb-one"></div>
+        <div class="ambient-orb orb-two"></div>
+        <div class="ambient-orb orb-three"></div>
+    </div>
+
+    <div class="app-container">
+
+        <header class="header">
+            <a class="brand" href="./">
+                <span class="brand-logo">atmos<span>.</span></span>
+                <span class="brand-caption">Weather, beautifully.</span>
+            </a>
+
+            <button class="refresh-button" id="refreshButton" type="button">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7"
+                     aria-hidden="true">
+                    <path d="M20 11a8 8 0 1 0-2 6"/>
+                    <path d="M20 4v7h-7"/>
+                </svg>
+                <span>Обновить</span>
+            </button>
+        </header>
+
+        <main>
+
+            <section class="intro">
+                <div>
+                    <p class="eyebrow">YOUR DAILY ATMOSPHERE</p>
+                    <h1>Погода.</h1>
+                    <p class="intro-description">
+                        Почувствуйте атмосферу каждого дня.
+                    </p>
+                </div>
+
+                <div class="date-display" id="currentDate"></div>
+            </section>
+
+            <section class="location-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">01 / LOCAL WEATHER</p>
+                        <h2>Ваше местоположение</h2>
+                    </div>
+                    <button class="text-button" id="geoButton" type="button">
+                        Определить геопозицию
+                    </button>
+                </div>
+
+                <div class="main-weather" id="mainWeather"
+                     aria-live="polite" aria-busy="true">
+                    <div class="loading-state">
+                        <div class="loader"></div>
+                        <p>Определяем местоположение...</p>
+                    </div>
+                </div>
+
+                <div class="location-fallback glass-panel"
+                     id="locationFallback" hidden>
+                    <p class="eyebrow">SET YOUR LOCATION</p>
+                    <h3>Где вы находитесь?</h3>
+                    <p>
+                        Выберите город, чтобы узнать прогноз погоды.
+                    </p>
+
+                    <form id="mainCityForm" class="city-form" novalidate>
+                        <div class="search-wrapper">
+                            <label for="mainCityInput">Ваш город</label>
+                            <input type="text"
+                                   id="mainCityInput"
+                                   placeholder="Например, Санкт-Петербург"
+                                   autocomplete="off"
+                                   aria-controls="mainSuggestions"
+                                   aria-describedby="mainCityError">
+                            <ul class="suggestions"
+                                id="mainSuggestions" hidden></ul>
+                            <p class="field-error"
+                               id="mainCityError"
+                               aria-live="polite"></p>
+                        </div>
+                        <button class="primary-button" type="submit">
+                            Выбрать город
+                        </button>
+                    </form>
+                </div>
+
+            </section>
+
+            <section class="cities-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">02 / AROUND THE WORLD</p>
+                        <h2>Мои города</h2>
+                    </div>
+                    <span class="city-count" id="cityCount">
+                        0 городов
+                    </span>
+                </div>
+
+                <div class="add-city-panel glass-panel">
+                    <form id="addCityForm" class="city-form" novalidate>
+                        <div class="search-wrapper">
+                            <label for="cityInput">
+                                Откройте новую точку на карте
+                            </label>
+                            <input type="text"
+                                   id="cityInput"
+                                   placeholder="Введите название города"
+                                   autocomplete="off"
+                                   aria-controls="citySuggestions"
+                                   aria-describedby="cityError">
+                            <ul class="suggestions"
+                                id="citySuggestions" hidden></ul>
+                            <p class="field-error"
+                               id="cityError"
+                               aria-live="polite"></p>
+                        </div>
+
+                        <button class="primary-button" type="submit">
+                            <span class="plus-icon">+</span>
+                            Добавить город
+                        </button>
+                    </form>
+                </div>
+
+                <div class="cities-grid" id="citiesGrid"
+                     aria-live="polite"></div>
+
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">
+                        <svg viewBox="0 0 48 48" fill="none"
+                             stroke="currentColor" stroke-width="1.2"
+                             aria-hidden="true">
+                            <circle cx="24" cy="24" r="20"/>
+                            <ellipse cx="24" cy="24" rx="9" ry="20"/>
+                            <path d="M4 24h40M8 13h32M8 35h32"/>
+                        </svg>
+                    </div>
+                    <h3>Весь мир у ваших ног.</h3>
+                    <p>
+                        Добавьте любимые города и следите
+                        за погодой в любой точке мира.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <div>
+                <span class="footer-logo">atmos.</span>
+                <p>Made for every kind of day.</p>
+            </div>
+
+            <div class="footer-info">
+                <p id="lastUpdated">Ожидание данных</p>
+                <p>
+                    Данные о погоде:
+                    <a href="https://open-meteo.com/"
+                       target="_blank"
+                       rel="noopener noreferrer">Open-Meteo</a>
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+
+</body>
+</html>
