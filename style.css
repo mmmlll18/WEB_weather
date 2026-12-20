@@ -1075,18 +1075,11 @@ body[data-weather="storm"] .orb-one {
 }
 
 .weather-hero .weather-icon {
-    animation: weather-float 5s ease-in-out infinite;
+    animation: none;
+    transform: none;
 }
 
-@keyframes weather-float {
-    0%, 100% {
-        transform: translateY(0);
-    }
 
-    50% {
-        transform: translateY(-8px);
-    }
-}
 
 .city-card .forecast-panel {
     border-radius: 0;
