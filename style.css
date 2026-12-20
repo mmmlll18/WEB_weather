@@ -1160,3 +1160,35 @@ body[data-weather="storm"] .orb-one {
         font-size: 17px;
     }
 }
+
+
+/* Fix weather icon flickering and shaking */
+
+.weather-icon,
+.weather-icon svg,
+.weather-icon svg * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+.weather-icon {
+    flex-shrink: 0;
+    display: block;
+}
+
+.weather-icon svg {
+    display: block;
+}
+
+.ambient-orb {
+    animation: none !important;
+    transition: none !important;
+}
+
+.weather-hero,
+.city-card {
+    animation: none !important;
+    transition: none !important;
+}
